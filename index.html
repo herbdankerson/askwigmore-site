@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AskWigmore.com — John Henry Wigmore &amp; Structured Evidence Charting (Domain Available)</title>
+<meta name="description" content="Who was John Henry Wigmore, how Wigmore evidence charts structure legal proof, and an interactive static example. AskWigmore.com is available for domain acquisition.">
+<meta property="og:title" content="AskWigmore.com — Structured Evidence Charting (Domain Available)">
+<meta property="og:description" content="An overview of John Henry Wigmore's 1913 evidence-charting method with an interactive sample case chart. AskWigmore.com is available for acquisition.">
+<meta property="og:url" content="https://askwigmore.com/">
+<meta property="og:type" content="website">
+<style>
+  :root {
+    --paper: #f7f6f3;
+    --panel: #fffefb;
+    --ink: #1d2126;
+    --dim: #576169;
+    --rule: #d9d7cf;
+    --seal: #24466e;
+    --seal-ink: #ffffff;
+    --seal-soft: rgba(36, 70, 110, .07);
+    --shade: #efede7;
+    --good: #1a7f4f;
+    --good-soft: rgba(26, 127, 79, .10);
+    --alert: #a83a32;
+    --alert-soft: rgba(168, 58, 50, .10);
+    --shadow: 0 1px 2px rgba(20, 24, 32, .05), 0 10px 28px -18px rgba(20, 24, 32, .16);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #14171a;
+      --panel: #1c2025;
+      --ink: #e9e6df;
+      --dim: #9aa4ad;
+      --rule: #333941;
+      --seal: #85a8d2;
+      --seal-ink: #10151c;
+      --seal-soft: rgba(133, 168, 210, .10);
+      --shade: #232830;
+      --good: #43b385;
+      --good-soft: rgba(67, 179, 133, .14);
+      --alert: #e07164;
+      --alert-soft: rgba(224, 113, 100, .14);
+      --shadow: 0 1px 2px rgba(0,0,0,.4), 0 10px 28px -18px rgba(0,0,0,.55);
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 15.5px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
+  a { color: var(--seal); text-decoration-thickness: 1px; text-underline-offset: 2.5px; }
+  .col { max-width: 980px; margin: 0 auto; padding: 0 22px; }
+
+  .acqbar { background: var(--ink); color: var(--paper); font-size: 13px; border-bottom: 1px solid var(--rule); }
+  @media (prefers-color-scheme: dark) { .acqbar { background: #232830; color: #e9e6df; } }
+  .acqbar .col { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-top: 9px; padding-bottom: 9px; flex-wrap: wrap; }
+  .acqbar b { color: #fff; font-weight: 600; }
+  .acqbar .acqbtn { background: var(--seal); color: var(--seal-ink); text-decoration: none; padding: 5px 12px; border-radius: 5px; font-weight: 600; font-size: 12.5px; white-space: nowrap; }
+  .acqbar .acqbtn:hover { filter: brightness(1.1); }
+
+  .nav { position: sticky; top: 0; z-index: 30; backdrop-filter: blur(10px); background: color-mix(in srgb, var(--paper) 88%, transparent); border-bottom: 1px solid var(--rule); }
+  .nav .col { display: flex; align-items: baseline; gap: 22px; padding-top: 13px; padding-bottom: 13px; flex-wrap: wrap; }
+  .wordmark { font-family: Georgia, serif; font-size: 22px; font-weight: 700; color: var(--ink); text-decoration: none; }
+  .wordmark em { color: var(--seal); font-style: normal; }
+  .nav nav { display: flex; gap: 18px; margin-left: auto; flex-wrap: wrap; align-items: center; }
+  .nav nav a { color: var(--dim); text-decoration: none; font-size: 14px; }
+  .nav nav a:hover { color: var(--ink); }
+
+  .hero { padding: 58px 0 34px; text-align: center; }
+  .kicker { font-size: 11.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--seal); font-weight: 700; margin-bottom: 8px; }
+  .hero h1 { font-family: Georgia, serif; font-size: clamp(32px, 5vw, 52px); line-height: 1.08; margin: 0 auto 16px; max-width: 19ch; letter-spacing: -.01em; text-wrap: balance; }
+  .hero .sub { color: var(--dim); font-size: 17px; max-width: 62ch; margin: 0 auto 26px; }
+  .ctarow { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .cta { display: inline-block; background: var(--seal); color: var(--seal-ink); text-decoration: none; font-size: 14.5px; font-weight: 600; padding: 11px 20px; border-radius: 6px; border: 1.5px solid var(--seal); cursor: pointer; }
+  .cta:hover { filter: brightness(1.08); }
+  .cta.outline { background: transparent; color: var(--seal); }
+  .cta.outline:hover { background: var(--seal-soft); filter: none; }
+
+  section { padding: 44px 0 8px; }
+  h2 { font-family: Georgia, serif; font-size: clamp(24px, 3vw, 31px); margin: 0 0 10px; }
+  .sub2 { color: var(--dim); max-width: 68ch; margin: 0 0 22px; font-size: 15.5px; }
+
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .card { background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; padding: 20px 22px; box-shadow: var(--shadow); }
+  .card .tag { font-family: ui-monospace, Menlo, monospace; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--seal); margin-bottom: 6px; }
+  .card h3 { font-family: Georgia, serif; font-size: 18px; margin: 0 0 8px; }
+  .card p { margin: 0; color: var(--dim); font-size: 14.5px; }
+
+  .argwrap { background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; box-shadow: var(--shadow); overflow: hidden; }
+  .arghead { padding: 16px 22px; background: var(--shade); border-bottom: 1px solid var(--rule); display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .arghead .case-title { font-family: Georgia, serif; font-size: 17px; font-weight: 700; }
+  .arghead .case-sub { font-size: 13px; color: var(--dim); }
+  .posture-pill { font-size: 12.5px; font-weight: 600; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--good); color: var(--good); background: var(--good-soft); }
+  .posture-pill.warn { border-color: var(--alert); color: var(--alert); background: var(--alert-soft); }
+
+  .chartbox { padding: 20px 18px 10px; border-bottom: 1px solid var(--rule); overflow-x: auto; }
+  .chartbox svg { width: 100%; min-width: 640px; height: auto; display: block; }
+  .node { cursor: pointer; transition: opacity .15s ease; }
+  .node.asided { opacity: .28; }
+  .node-shape { fill: var(--panel); stroke: var(--seal); stroke-width: 2; transition: fill .15s, stroke-width .15s; }
+  .node.rebuttal .node-shape { stroke: var(--alert); }
+  .node.selected .node-shape { fill: var(--seal-soft); stroke-width: 3; }
+  .node.rebuttal.selected .node-shape { fill: var(--alert-soft); }
+  .node-label { font-family: Georgia, serif; font-size: 13px; font-weight: 700; fill: var(--ink); pointer-events: none; }
+  .node-sub { font-family: -apple-system, BlinkMacSystemFont, sans-serif; font-size: 11px; fill: var(--dim); pointer-events: none; }
+  .edge { stroke: var(--rule); stroke-width: 1.8; fill: none; }
+  .edge.support { stroke: var(--seal); stroke-opacity: .55; }
+  .edge.oppose { stroke: var(--alert); stroke-dasharray: 5 4; stroke-opacity: .75; }
+  .edge.asided { opacity: .2; }
+  .chartcap { font-size: 12.5px; color: var(--dim); text-align: center; padding: 8px 0 4px; }
+
+  .keylist { list-style: none; margin: 0; padding: 0; }
+  .para { display: flex; gap: 14px; padding: 14px 22px; border-top: 1px solid var(--rule); cursor: pointer; transition: background .12s; }
+  .para:first-child { border-top: none; }
+  .para:hover, .para.selected { background: var(--seal-soft); }
+  .para.asided { opacity: .48; }
+  .pn { font-family: Georgia, serif; font-weight: 700; min-width: 44px; color: var(--seal); font-size: 15px; }
+  .para.rebuttal .pn { color: var(--alert); }
+  .pbody { flex: 1; }
+  .ptext { margin: 0; font-family: Georgia, serif; font-size: 15.5px; line-height: 1.5; }
+  .pmeta { margin: 5px 0 0; font-size: 12.5px; color: var(--dim); display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+  .badge { font-family: ui-monospace, Menlo, monospace; font-size: 11px; padding: 2px 7px; border-radius: 4px; background: var(--shade); color: var(--ink); }
+  .badge.reb { background: var(--alert-soft); color: var(--alert); }
+  .badge.cor { background: var(--good-soft); color: var(--good); }
+  .pdetail { margin-top: 10px; border-left: 2.5px solid var(--seal); padding-left: 14px; display: none; }
+  .para.rebuttal .pdetail { border-left-color: var(--alert); }
+  .para.selected .pdetail { display: block; }
+  .pdetail blockquote { margin: 6px 0; font-family: Georgia, serif; font-style: italic; font-size: 14.5px; color: var(--ink); }
+  .pdetail .why { margin: 6px 0 8px; font-size: 13.5px; color: var(--dim); }
+  .toggle-btn { border: 1px solid var(--rule); background: var(--paper); color: var(--seal); font-size: 12.5px; padding: 5px 11px; border-radius: 5px; cursor: pointer; font-weight: 500; }
+  .toggle-btn:hover { border-color: var(--seal); }
+
+  .ledger { border-top: 1px solid var(--rule); }
+  .ledger .row { display: grid; grid-template-columns: 56px 200px 1fr; gap: 14px; padding: 12px 2px; border-bottom: 1px solid var(--rule); align-items: baseline; }
+  .ledger .sym { font-family: ui-monospace, Menlo, monospace; font-size: 16px; color: var(--seal); font-weight: 700; }
+  .ledger b { font-size: 15px; }
+  .ledger span { color: var(--dim); font-size: 14px; }
+  @media (max-width: 640px) {
+    .ledger .row { grid-template-columns: 44px 1fr; }
+    .ledger .row span { grid-column: 2; }
+  }
+
+  .acqpanel { background: var(--panel); border: 2px solid var(--seal); border-radius: 10px; padding: 28px 28px; box-shadow: var(--shadow); }
+  .acqpanel h2 { margin-top: 4px; }
+  .acqpanel p { color: var(--dim); max-width: 66ch; margin: 0 0 14px; }
+  .acqpanel .ctarow { justify-content: flex-start; margin-top: 18px; }
+  .acqpanel .fine { font-family: ui-monospace, Menlo, monospace; font-size: 12.5px; color: var(--dim); margin-top: 14px; }
+
+  footer { border-top: 1px solid var(--rule); margin-top: 56px; padding: 20px 0 42px; }
+  footer .col { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 13.5px; color: var(--dim); }
+  footer a { color: var(--dim); }
+</style>
+</head>
+<body>
+
+<div class="acqbar">
+  <div class="col">
+    <span><b>Domain for sale:</b> AskWigmore.com is available for direct acquisition (individually or paired with <a href="https://affidavitcheck.com/" style="color:inherit;text-decoration:underline;">AffidavitCheck.com</a>).</span>
+    <a class="acqbtn" href="#acquire">Make an offer &rarr;</a>
+  </div>
+</div>
+
+<header class="nav">
+  <div class="col">
+    <a class="wordmark" href="#">Ask<em>Wigmore</em></a>
+    <nav>
+      <a href="#who">Who Was Wigmore?</a>
+      <a href="#example">Interactive Example</a>
+      <a href="#notation">Notation</a>
+      <a href="#acquire">Acquire Domain</a>
+    </nav>
+  </div>
+</header>
+
+<main class="col">
+  <div class="hero">
+    <div class="kicker">Legal Evidence · Structured Proof · Domain Showcase</div>
+    <h1>Structured legal proof, named for the method.</h1>
+    <p class="sub">In 1913, legal scholar John Henry Wigmore devised a visual system for charting how every witness, exhibit, and inference supports—or undermines—a legal claim. <b>AskWigmore.com</b> is a clean, memorable domain built for litigation AI and evidence-analysis tools.</p>
+    <div class="ctarow">
+      <a class="cta" href="#example">Explore the interactive chart &darr;</a>
+      <a class="cta outline" href="#acquire">Acquire AskWigmore.com</a>
+    </div>
+  </div>
+
+  <section id="who">
+    <div class="kicker">Background</div>
+    <h2>Who was John Henry Wigmore?</h2>
+    <p class="sub2">Before legal technology existed, Wigmore asked a deceptively modern question: <i>how can a trial lawyer map a complex pile of facts into an auditable logical structure?</i></p>
+    <div class="cards">
+      <div class="card">
+        <div class="tag">1863 – 1943 · The Scholar</div>
+        <h3>Author of <em>Wigmore on Evidence</em></h3>
+        <p>Dean of Northwestern University School of Law for nearly three decades, Wigmore wrote the monumental multi-volume treatise on Anglo-American evidence law—still cited by appellate courts and taught in law schools more than a century later.</p>
+      </div>
+      <div class="card">
+        <div class="tag">1913 · The Method</div>
+        <h3>The Wigmore Evidence Chart</h3>
+        <p>In <em>The Principles of Judicial Proof</em> (1913), Wigmore introduced a graphical notation for litigation: break an ultimate legal contention into its elements, attach each supporting or opposing fact to a numbered node, and trace the chain of inference down to primary exhibits.</p>
+      </div>
+      <div class="card">
+        <div class="tag">Today · Legal AI</div>
+        <h3>Why it resonates now</h3>
+        <p>Language models can summarize thousands of pages, but litigators cannot rely on ungrounded prose. Wigmore's method gives legal AI a rigorous blueprint: every claim tied to a page citation, opposing evidence surfaced explicitly, and weak links exposed before trial.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="example">
+    <div class="kicker">Worked Concept Example</div>
+    <h2>How a Wigmore chart reads in practice</h2>
+    <p class="sub2">Click any node in the chart or any numbered paragraph in the key list below to inspect its exhibit citation. You can also toggle <b>Set aside this fact</b> on any evidence node to see how removing a single record shifts the posture of the claim.</p>
+
+    <div class="argwrap">
+      <div class="arghead">
+        <div>
+          <div class="case-title">Apex Supply Co. v. Mercer Logistics <span style="font-weight:400;color:var(--dim);font-size:14px;">(fictitious sample)</span></div>
+          <div class="case-sub">Issue: Whether Mercer breached § 4.2 by failing to deliver 48-hour written delay notice</div>
+        </div>
+        <div id="posturePill" class="posture-pill">Posture: Strong — documentary record intact</div>
+      </div>
+
+      <div class="chartbox">
+        <svg viewBox="0 0 820 330" role="img" aria-label="Interactive Wigmore Evidence Chart">
+          <path id="e-2-1" class="edge support" d="M 165 145 L 410 72" />
+          <path id="e-3-1" class="edge support" d="M 410 145 L 410 72" />
+          <path id="e-4-1" class="edge support" d="M 655 145 L 410 72" />
+          <path id="e-5-4" class="edge oppose"  d="M 520 250 L 635 190" />
+          <path id="e-6-5" class="edge support" d="M 710 250 L 580 272" />
+
+          <g class="node selected" data-id="1" transform="translate(270, 14)">
+            <rect class="node-shape" x="0" y="0" width="280" height="58" rx="8" />
+            <text class="node-label" x="140" y="24" text-anchor="middle">¶ 1 · Ultimate Contention</text>
+            <text class="node-sub" x="140" y="43" text-anchor="middle">Mercer breached § 4.2 written-notice duty</text>
+          </g>
+
+          <g class="node" data-id="2" transform="translate(45, 145)">
+            <rect class="node-shape" x="0" y="0" width="240" height="54" rx="27" />
+            <text class="node-label" x="120" y="23" text-anchor="middle">○ ¶ 2 · Contract Duty (••)</text>
+            <text class="node-sub" x="120" y="40" text-anchor="middle">§ 4.2 requires 48h written notice · Ex. A</text>
+          </g>
+
+          <g class="node" data-id="3" transform="translate(300, 145)">
+            <rect class="node-shape" x="0" y="0" width="220" height="54" rx="27" />
+            <text class="node-label" x="110" y="23" text-anchor="middle">○ ¶ 3 · Late Arrival (••)</text>
+            <text class="node-sub" x="110" y="40" text-anchor="middle">5 days past Oct 12 deadline · Ex. B</text>
+          </g>
+
+          <g class="node" data-id="4" transform="translate(535, 145)">
+            <rect class="node-shape" x="0" y="0" width="240" height="54" rx="27" />
+            <text class="node-label" x="120" y="23" text-anchor="middle">○ ¶ 4 · Zero Written Notice (••)</text>
+            <text class="node-sub" x="120" y="40" text-anchor="middle">Portal &amp; email log empty · Ex. C</text>
+          </g>
+
+          <g class="node rebuttal" data-id="5" transform="translate(350, 246)">
+            <rect class="node-shape" x="0" y="0" width="230" height="56" rx="4" />
+            <text class="node-label" x="115" y="23" text-anchor="middle">△ □ ¶ 5 · Opposing Testimony (?)</text>
+            <text class="node-sub" x="115" y="41" text-anchor="middle">Dispatcher claims Oct 10 call · Dep. 44</text>
+          </g>
+
+          <g class="node" data-id="6" transform="translate(605, 246)">
+            <rect class="node-shape" x="0" y="0" width="200" height="56" rx="28" />
+            <text class="node-label" x="100" y="23" text-anchor="middle">○ ¶ 6 · Call Log &amp; Clause (••)</text>
+            <text class="node-sub" x="100" y="41" text-anchor="middle">42s switchboard call; oral barred</text>
+          </g>
+        </svg>
+        <div class="chartcap">Solid lines indicate supporting inference; dashed red line indicates opposing/rebuttal evidence. Click any node to inspect.</div>
+      </div>
+
+      <ol class="keylist" id="keylist">
+        <li class="para selected" data-id="1">
+          <div class="pn">¶ 1</div>
+          <div class="pbody">
+            <p class="ptext"><b>Ultimate contention:</b> Mercer Logistics breached Section 4.2 of the Master Supply Agreement by failing to give 48-hour written notice before Shipment #418 slipped past its October 12 delivery window.</p>
+            <div class="pmeta">
+              <span class="badge">Probandum</span>
+              <span>Rests on ¶ 2, ¶ 3, and ¶ 4</span>
+            </div>
+            <div class="pdetail">
+              <p class="why"><b>How it stands:</b> All three elements—contractual duty, actual delay, and absence of written notice—are anchored in primary business records. The opposing testimony in ¶ 5 is neutralized by ¶ 6 unless ¶ 6 is excluded.</p>
+            </div>
+          </div>
+        </li>
+
+        <li class="para" data-id="2">
+          <div class="pn">¶ 2</div>
+          <div class="pbody">
+            <p class="ptext">Master Supply Agreement § 4.2 requires written notice via email or vendor portal at least 48 hours prior to any expected schedule slip.</p>
+            <div class="pmeta">
+              <span class="badge cor">○ Documentary · •• Strong</span>
+              <span class="mono">Ex. A, p. 6</span>
+            </div>
+            <div class="pdetail">
+              <blockquote>“Notice of any anticipated delivery delay shall be transmitted in writing via the Buyer Portal or designated notice email no fewer than forty-eight (48) hours before the scheduled dock date. Oral notice shall be ineffective.”</blockquote>
+              <p class="why"><b>Evidentiary role:</b> Establishes the governing written-notice requirement and explicitly bars informal phone notice.</p>
+              <button class="toggle-btn" type="button" data-toggle="2">Set aside this fact</button>
+            </div>
+          </div>
+        </li>
+
+        <li class="para" data-id="3">
+          <div class="pn">¶ 3</div>
+          <div class="pbody">
+            <p class="ptext">Shipment #418 arrived at Apex's receiving dock on October 17—five calendar days after the October 12 delivery date.</p>
+            <div class="pmeta">
+              <span class="badge cor">○ Documentary · •• Strong</span>
+              <span class="mono">Ex. B, Bill of Lading, p. 2</span>
+            </div>
+            <div class="pdetail">
+              <blockquote>“BOL #418-OCT · Scheduled Dock: 2025-10-12 08:00 · Signed Received: 2025-10-17 14:22.”</blockquote>
+              <p class="why"><b>Evidentiary role:</b> Uncontested documentary proof that a delay occurred, triggering § 4.2.</p>
+              <button class="toggle-btn" type="button" data-toggle="3">Set aside this fact</button>
+            </div>
+          </div>
+        </li>
+
+        <li class="para" data-id="4">
+          <div class="pn">¶ 4</div>
+          <div class="pbody">
+            <p class="ptext">Neither Apex's vendor portal audit log nor the designated notice inbox contains any written communication from Mercer between October 7 and October 16.</p>
+            <div class="pmeta">
+              <span class="badge cor">○ Business Record · •• Strong</span>
+              <span class="mono">Ex. C, Portal Audit Log, pp. 1–4</span>
+            </div>
+            <div class="pdetail">
+              <blockquote>“System Export (UTC): 0 outbound/inbound notice records for Vendor ID MERCER-04 between 2025-10-07T00:00Z and 2025-10-16T23:59Z.”</blockquote>
+              <p class="why"><b>Evidentiary role:</b> Directly supports non-compliance with the written-notice clause; challenged indirectly by ¶ 5.</p>
+              <button class="toggle-btn" type="button" data-toggle="4">Set aside this fact</button>
+            </div>
+          </div>
+        </li>
+
+        <li class="para rebuttal" data-id="5">
+          <div class="pn">¶ 5</div>
+          <div class="pbody">
+            <p class="ptext">Mercer's regional dispatcher testified at deposition that he telephoned Apex's warehouse lead on October 10 to warn of a port hold.</p>
+            <div class="pmeta">
+              <span class="badge reb">△ □ Opposing Testimony · ? Disputed</span>
+              <span class="mono">Dep. of R. Vance, 44:12–19</span>
+            </div>
+            <div class="pdetail">
+              <blockquote>“I'm fairly sure I called their warehouse line on the tenth and told whoever picked up that the container was stuck at the port.”</blockquote>
+              <p class="why"><b>Evidentiary role:</b> Opposing party's attempt to show actual notice or waiver—vulnerable on both factual accuracy and contract terms.</p>
+              <button class="toggle-btn" type="button" data-toggle="5">Set aside this fact</button>
+            </div>
+          </div>
+        </li>
+
+        <li class="para" data-id="6">
+          <div class="pn">¶ 6</div>
+          <div class="pbody">
+            <p class="ptext">Carrier call-detail records show only a 42-second call to Apex's automated main switchboard on October 10 (no transfer to the warehouse desk), and § 4.2 bars oral notice regardless.</p>
+            <div class="pmeta">
+              <span class="badge cor">○ Documentary Rebuttal · •• Strong</span>
+              <span class="mono">Ex. D, Carrier CDR, p. 3; Ex. A, p. 6</span>
+            </div>
+            <div class="pdetail">
+              <blockquote>“2025-10-10 11:04:18 EST · Orig: Mercer Dispatch · Dest: Apex Main IVR · Duration: 00:00:42 · Disposition: Caller Hangup.”</blockquote>
+              <p class="why"><b>Evidentiary role:</b> Undermines the factual weight of ¶ 5 while reinforcing that oral notice fails as a matter of contract language.</p>
+              <button class="toggle-btn" type="button" data-toggle="6">Set aside this fact</button>
+            </div>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="notation">
+    <div class="kicker">Quick Reference</div>
+    <h2>Classic Wigmore chart notation</h2>
+    <p class="sub2">Wigmore designed a small visual vocabulary so a litigator could scan an entire case theory on one sheet.</p>
+    <div class="ledger">
+      <div class="row"><span class="sym">□</span><b>Testimonial assertion</b><span>A witness's statement, deposition excerpt, or sworn affidavit</span></div>
+      <div class="row"><span class="sym">○</span><b>Circumstantial / documentary</b><span>A record, timestamp, contract clause, log, or physical fact</span></div>
+      <div class="row"><span class="sym">△</span><b>Opposing / rebuttal fact</b><span>Evidence tending to explain away, impeach, or negate a proposition</span></div>
+      <div class="row"><span class="sym">• / ••</span><b>Probative weight</b><span>Provisional assessment of how strongly an item supports its parent node</span></div>
+      <div class="row"><span class="sym">?</span><b>Open or contested point</b><span>An unresolved factual dispute or missing record needing discovery</span></div>
+    </div>
+  </section>
+
+  <section id="acquire">
+    <div class="acqpanel">
+      <div class="kicker">Domain Acquisition</div>
+      <h2>Acquire AskWigmore.com</h2>
+      <p><b>AskWigmore.com</b> is available for direct, domain-only acquisition. It is a clean, authoritative brand for a litigation-AI platform, legal-research product, e-discovery tool, or evidence-mapping startup.</p>
+      <p>Available individually or as a paired legal-tech bundle with <a href="https://affidavitcheck.com/"><b>AffidavitCheck.com</b></a>. Clean transfer via <b>Escrow.com</b> (or Afternic / Sedo). Serious offers welcome.</p>
+      <div class="ctarow">
+        <a class="cta" href="mailto:george.siha@gmail.com?subject=Domain%20Inquiry%3A%20AskWigmore.com">Inquire by Email</a>
+        <button class="cta outline" type="button" onclick="navigator.clipboard&&navigator.clipboard.writeText('george.siha@gmail.com');this.textContent='Copied: george.siha@gmail.com';">Copy Email Address</button>
+      </div>
+      <div class="fine">Transfer: Escrow.com · Domain only · Clean registrar push or EPP auth code</div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="col">
+    <span><b>AskWigmore</b> · askwigmore.com</span>
+    <span><a href="#who">Who Was Wigmore?</a> · <a href="#example">Sample Chart</a> · <a href="https://affidavitcheck.com/">AffidavitCheck.com</a></span>
+    <span>Domain available · Escrow.com transfer</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  const aside = new Set();
+  const nodes = Array.from(document.querySelectorAll('.node'));
+  const paras = Array.from(document.querySelectorAll('.para'));
+  const pill = document.getElementById('posturePill');
+
+  function select(id) {
+    nodes.forEach(n => n.classList.toggle('selected', n.dataset.id === id));
+    paras.forEach(p => p.classList.toggle('selected', p.dataset.id === id));
+  }
+
+  function updatePosture() {
+    const missingCore = ['2', '3', '4'].filter(id => aside.has(id));
+    const rebuttalActive = !aside.has('5') && aside.has('6');
+
+    if (missingCore.length > 0) {
+      pill.textContent = 'Posture: Weakened — core element ¶ ' + missingCore.join(', ¶ ') + ' set aside';
+      pill.classList.add('warn');
+    } else if (rebuttalActive) {
+      pill.textContent = 'Posture: Contested — opposing testimony ¶ 5 is unrebutted';
+      pill.classList.add('warn');
+    } else {
+      pill.textContent = 'Posture: Strong — documentary record intact';
+      pill.classList.remove('warn');
+    }
+
+    ['2','3','4','5','6'].forEach(id => {
+      const isOff = aside.has(id);
+      const n = document.querySelector('.node[data-id="' + id + '"]');
+      const p = document.querySelector('.para[data-id="' + id + '"]');
+      const btn = document.querySelector('.toggle-btn[data-toggle="' + id + '"]');
+      if (n) n.classList.toggle('asided', isOff);
+      if (p) p.classList.toggle('asided', isOff);
+      if (btn) btn.textContent = isOff ? 'Restore this fact' : 'Set aside this fact';
+    });
+
+    const edgeMap = { '2': 'e-2-1', '3': 'e-3-1', '4': 'e-4-1', '5': 'e-5-4', '6': 'e-6-5' };
+    Object.keys(edgeMap).forEach(id => {
+      const el = document.getElementById(edgeMap[id]);
+      if (el) el.classList.toggle('asided', aside.has(id));
+    });
+  }
+
+  nodes.forEach(n => n.addEventListener('click', () => {
+    select(n.dataset.id);
+    const p = document.querySelector('.para[data-id="' + n.dataset.id + '"]');
+    if (p) p.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }));
+
+  paras.forEach(p => p.addEventListener('click', (e) => {
+    if (e.target.closest('.toggle-btn')) return;
+    select(p.dataset.id);
+  }));
+
+  document.querySelectorAll('.toggle-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const id = btn.dataset.toggle;
+      if (aside.has(id)) aside.delete(id);
+      else aside.add(id);
+      updatePosture();
+    });
+  });
+})();
+</script>
+</body>
+</html>
